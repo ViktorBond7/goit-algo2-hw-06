@@ -7,16 +7,26 @@ class BloomFilter:
         self.bit_array = [0] * size
 
     def add(self, item):
+        string_item = self._get_string_repr(item)
+     
         for i in range(self.num_hashes):
-            index = mmh3.hash(item, i) % self.size
+            index = mmh3.hash(string_item, i) % self.size
             self.bit_array[index] = 1
 
     def contains(self, item):
+        string_item = self._get_string_repr(item)
+
         for i in range(self.num_hashes):
-            index = mmh3.hash(item, i) % self.size
+            index = mmh3.hash(string_item, i) % self.size
             if self.bit_array[index] == 0:
                 return False
         return True
+    
+    def _get_string_repr(self, item):
+
+        type_name = type(item).__name__
+        # Повертаємо унікальний рядок: "тип:значення"
+        return f"{type_name}:{item}"
 
 def check_password_uniqueness(bloom_filter, passwords):
     results = {}
