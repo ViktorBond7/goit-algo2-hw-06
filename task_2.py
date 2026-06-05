@@ -46,8 +46,8 @@ if __name__ == "__main__":
     hll = HyperLogLog(p=14)
     user_ids = set()
 
-    time_hll = 0.0
-    time_set = 0.0
+    time_hll = 0
+    time_set = 0
 
 
     with open("lms_stage_access.log", "r", encoding="utf-8") as f:
@@ -73,7 +73,6 @@ if __name__ == "__main__":
             except json.JSONDecodeError:
                 continue
 
-    # Оцінюємо кардинальність
     print("Результати порівняння:")
     print(f"{'':<25} {'Точний підрахунок':>20} {'HyperLogLog':>20}")
     print(f"{'Унікальні елементи':<25} {len(user_ids):>20} {float(hll.count()):>20.2f}")
